@@ -168,7 +168,13 @@ const PG = (() => {
     m.classList.add('open');
     m.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    setTimeout(() => { const f = $('#waNome'); if (f) f.focus(); }, 120);
+
+    // O card é o container rolável: focar um campo do fim (o nome) fazia o
+    // navegador rolar direto para a última etapa. Abre sempre no topo.
+    const card = m.querySelector('.modal-card');
+    if (card) card.scrollTop = 0;
+    const close = $('#waClose');
+    if (close) close.focus({ preventScroll: true });
   }
 
   function fechar() {

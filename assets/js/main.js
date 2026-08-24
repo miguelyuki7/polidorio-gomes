@@ -37,8 +37,11 @@
   }
 
   /* ------------------------------------------------- Parallax do hero ---- */
+  // Parallax fica só no desktop: em telas pequenas o repaint por frame do
+  // fundo do hero é o maior custo de scroll e o efeito quase não se percebe.
   const heroBg = document.querySelector('.hero-bg');
-  if (heroBg && !reduz) {
+  const telaGrande = window.matchMedia('(min-width: 769px)').matches;
+  if (heroBg && !reduz && telaGrande) {
     let ticking = false;
     const parallax = () => {
       const y = window.scrollY;
